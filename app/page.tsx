@@ -1,69 +1,162 @@
 import Image from "next/image";
+import Navbar from "@/src/components/public/Navbar";
+import Skills from "@/src/components/public/Skills";
+import Contact from "@/src/components/public/Contact";
+import { portfolio } from "@/src/data/portfolio";
 
 export default function Home() {
+  const { profile } = portfolio;
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <>
+      <Navbar />
+      <main>
+        <section className="hero section" id="accueil">
+          <div className="hero-copy">
+            <p className="eyebrow">Profil</p>
+            <h1>Bonjour, je suis <span>{profile.name}</span></h1>
+            <p className="hero-role">{profile.role}</p>
+            <p className="hero-text">{profile.introduction}</p>
+            <div className="hero-actions">
+              <a className="primary-button" href="#projets">Voir mes projets</a>
+              <a className="secondary-button" href="#contact">Me contacter</a>
+            </div>
+          </div>
+          <div className="hero-photo">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src={profile.photo}
+              alt={`Portrait de ${profile.name}`}
+              width={768}
+              height={768}
+              quality={95}
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </div>
+        </section>
+
+        <section className="section" id="competences">
+          <p className="section-kicker">Expertise</p>
+          <h2>Compétences</h2>
+          <Skills skills={portfolio.skills} />
+        </section>
+
+        <section className="section" id="experiences">
+          <p className="section-kicker">Parcours</p>
+          <h2>Expériences</h2>
+          <div className="timeline">
+            {portfolio.experiences.map((item) => (
+              <article className="timeline-item" key={item.title}>
+                <span className="timeline-dot" />
+                <p className="period">{item.period}</p>
+                <h3>{item.title}</h3>
+                <p className="muted">{item.organization}</p>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section" id="formation">
+          <p className="section-kicker">Etudes</p>
+          <h2>Formation & certifications</h2>
+          <div className="education-grid">
+            {portfolio.education.map((item) => (
+              <article className="card" key={`${item.institution}-${item.period}`}>
+                <p className="period">{item.period}</p>
+                <h3>{item.degree}</h3>
+                <p>{item.institution}</p>
+                {item.status && <span className="status">{item.status}</span>}
+              </article>
+            ))}
+          </div>
+          <div className="certifications">
+            {portfolio.certifications.map((item) => (
+              <span className="certification" key={item.name}>{item.name}</span>
+            ))}
+          </div>
+        </section>
+
+        <section className="section" id="projets">
+          <p className="section-kicker">Realisations</p>
+          <h2>Projets</h2>
+          <div className="projects-grid">
+            {portfolio.projects.map((project) => (
+              <article className="project-card" key={project.title}>
+                <div className="project-preview" aria-hidden="true">
+                  <span>{project.title.slice(0, 1)}</span>
+                </div>
+                <div className="project-content">
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  <div className="tags">
+                    {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section cv-section" id="cv">
+          <div className="cv-copy">
+            <p className="section-kicker">Curriculum vitae</p>
+            <h2>Mon CV</h2>
+            <p>Consultez mon parcours complet ou téléchargez la version PDF.</p>
+            <div className="hero-actions">
+              <a className="primary-button" href={profile.cv} target="_blank" rel="noopener noreferrer">
+                Ouvrir le CV
+              </a>
+              <a className="secondary-button" href={profile.cv} download>
+                Télécharger le PDF
+              </a>
+            </div>
+          </div>
+          <div className="cv-preview">
+            <div className="cv-document" aria-label="Aperçu du CV PDF">
+              <div className="cv-document-header">
+                <div className="cv-avatar">
+                  <Image src={profile.photo} alt="" width={72} height={72} />
+                </div>
+                <div>
+                  <strong>{profile.name}</strong>
+                  <span>{profile.role}</span>
+                </div>
+              </div>
+              <div className="cv-document-line" />
+              <div className="cv-document-columns">
+                <div>
+                  <span className="cv-document-label">Expériences</span>
+                  <i />
+                  <i />
+                  <i />
+                </div>
+                <div>
+                  <span className="cv-document-label">Formation</span>
+                  <i />
+                  <i />
+                  <i />
+                </div>
+              </div>
+              <span className="cv-file-label">PDF · CV_Wadja_Norbert_Stage.pdf</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="section contact-section" id="contact">
+          <div>
+            <p className="section-kicker">Echangeons</p>
+            <h2>Contactez-moi</h2>
+            <p>Vous avez une opportunite ou un projet ? Envoyez-moi un message.</p>
+            <p><strong>E-mail :</strong> <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+            <p><strong>Téléphone :</strong> <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a></p>
+            <p><strong>Téléphone Togo :</strong> <a href={`tel:${profile.phoneTogo.replace(/\s/g, "")}`}>{profile.phoneTogo}</a></p>
+          </div>
+          <Contact />
+        </section>
       </main>
-    </div>
+      <footer>
+        <p>© 2026 {profile.name}</p>
+        <a href="#accueil">Retour en haut</a>
+      </footer>
+    </>
   );
 }
